@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Gera ❤️</title>
+    <style>
+      *,
+      *::after,
+      *::before {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --color-bg: linear-gradient(to top, #010329, #000005);
+        --color-glass: linear-gradient(to left, #142544, #1a9092);
+        --color-water: linear-gradient(to left, #142544, #1b6d6e);
+        --romantic-pink: #ff9494;
+        --romantic-dark-pink: #b76e79;
+        --gold: #d4af37;
+      }
+
+      body {
+        background: linear-gradient(135deg, #fff0f3 0%, #ffe4e8 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow-x: hidden;
+        color: var(--romantic-pink);
+        font-family: "Courier New", Courier, monospace;
+        position: relative;
+        padding: 20px;
+      }
+
+      /* Floating hearts background */
+      .hearts-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .heart-float {
+        position: absolute;
+        color: rgba(255, 148, 148, 0.2);
+        font-size: 20px;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(10deg);
+        }
+      }
+
+      #thankyou {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 30px;
+        z-index: 10;
+        position: relative;
+        font-size: clamp(1.8rem, 5vw, 3rem);
+        color: #b76e79;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 2s ease;
+      }
+
+      #thankyou b {
+        font-weight: 700;
+        background: linear-gradient(45deg, #b76e79, #d4af37);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        display: inline-block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Flower Container - Fixed positioning */
+      .flower-container {
+        position: relative;
+        width: 100%;
+        height: 400px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        margin: 20px 0 50px;
+        z-index: 5;
+      }
+
+      .flower {
+        position: relative;
+        width: 300px;
+        height: 350px;
+        transform: scale(0.9);
+        animation: flowerAppear 1.5s ease;
+      }
+
+      @keyframes flowerAppear {
+        from {
+          opacity: 0;
+          transform: scale(0.7);
+        }
+        to {
+          opacity: 1;
+          transform: scale(0.9);
+        }
+      }
+
+      /* Glass Base */
+      .flower__glass {
+        width: 120px;
+        height: 180px;
+        background-image: var(--color-glass);
+        clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+        opacity: 0.8;
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .flower__glass::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        background-color: #182843;
+        width: 100%;
+        height: 10px;
+      }
+
+      .flower__glass::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        background-image: var(--color-water);
+        width: 100%;
+        height: 75px;
+      }
+
+      /* Flower Stems Container */
+      .flower-stems {
+        position: absolute;
+        bottom: 160px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 200px;
+        height: 200px;
+      }
+
+      /* Individual Flower Wrappers - Fixed positions */
+      .f-wrapper {
+        position: absolute;
+        bottom: 0;
+      }
+
+      .f-wrapper--1 {
+        left: 40%;
+        bottom: 10px;
+        z-index: 3;
+      }
+
+      .f-wrapper--2 {
+        left: 55%;
+        bottom: 15px;
+        transform: rotate(15deg);
+        z-index: 2;
+      }
+
+      .f-wrapper--3 {
+        left: 25%;
+        bottom: 15px;
+        transform: rotate(-10deg);
+        z-index: 1;
+      }
+
+      /* Flower Line (Stem) */
+      .flower__line {
+        width: 10px;
+        height: 160px;
+        background-image: linear-gradient(
+          to left top,
+          #82fdff 20%,
+          #142544,
+          #104d4e
+        );
+        border-radius: 5px;
+        position: relative;
+      }
+
+      /* Flower Head */
+      .f {
+        position: absolute;
+        top: -5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 10px;
+        height: 10px;
+      }
+
+      /* Flower Leaves */
+      .flower__leaf {
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        width: 25px;
+        height: 70px;
+        background-image: linear-gradient(
+          to bottom,
+          #ffa085,
+          #fa7373,
+          #1a233a 99%
+        );
+        clip-path: ellipse(50% 50% at 50% 50%);
+        transform-origin: center bottom;
+        animation: open-flower 2s 1s backwards;
+      }
+
+      /* Center Leaf (Bigger) */
+      .flower__leaf--1 {
+        width: 50px;
+        height: 60px;
+        bottom: 15px;
+        border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+        background-color: #e24f5f;
+        background-image: none;
+        animation: open-flowe--middle 1.4s 1s backwards;
+        z-index: 10;
+      }
+
+      /* Positioned Leaves */
+      .flower__leaf--2 {
+        transform: translateX(-50%) rotate(-30deg);
+      }
+      .flower__leaf--3 {
+        transform: translateX(-50%) rotate(-50deg);
+      }
+      .flower__leaf--4 {
+        transform: translateX(-50%) rotate(-70deg);
+      }
+      .flower__leaf--5 {
+        transform: translateX(-50%) rotate(30deg);
+      }
+      .flower__leaf--6 {
+        transform: translateX(-50%) rotate(50deg);
+      }
+      .flower__leaf--7 {
+        transform: translateX(-50%) rotate(70deg);
+      }
+
+      /* Falling Petal */
+      .flower__leaf--8 {
+        width: 65px;
+        height: 55px;
+        bottom: 30px;
+        left: -30%;
+        border-radius: 10px 2px 10px 2px;
+        transform: rotate(-55deg);
+        background-image: linear-gradient(
+          to left bottom,
+          #ffa085,
+          #eb8b8b,
+          #492f2f 98%
+        );
+        clip-path: none;
+      }
+
+      /* Color Variations for different flowers */
+      .f-wrapper--2 .flower__leaf:not(:first-child) {
+        background-image: linear-gradient(
+          to bottom,
+          #ff43b6,
+          #c22887,
+          #1a233a 99%
+        );
+      }
+
+      .f-wrapper--3 .flower__leaf:not(:first-child) {
+        background-image: linear-gradient(
+          to bottom,
+          #ad2be0,
+          #712291,
+          #1a233a 99%
+        );
+      }
+
+      .f-wrapper--2 .flower__leaf--1 {
+        background-color: #de118b;
+      }
+
+      .f-wrapper--3 .flower__leaf--1 {
+        background-color: #ad2be0;
+      }
+
+      .f-wrapper--2 .flower__leaf--8 {
+        background-image: linear-gradient(to left bottom, #ff43b6, #4d1337);
+      }
+
+      .f-wrapper--3 .flower__leaf--8 {
+        background-image: linear-gradient(to left bottom, #ad2be0, #712291);
+      }
+
+      /* Animation for center flower */
+      .f-wrapper--1 .flower__leaf--8 {
+        animation: flower-fall-down-yellow 8s 1.2s linear forwards;
+      }
+
+      .f-wrapper--2 .flower__leaf--8 {
+        animation: flower-fall-down-pink 5s 1.2s linear forwards;
+      }
+
+      .f-wrapper--3 .flower__leaf--8 {
+        bottom: 20px;
+        animation:
+          flower-fall-down-purple 6s 1.2s linear forwards,
+          flower-falling 6s 7.2s linear infinite;
+      }
+
+      @keyframes open-flower {
+        0% {
+          transform: translateX(-50%) rotate(0);
+        }
+      }
+
+      @keyframes open-flowe--middle {
+        0% {
+          opacity: 0;
+          transform: translateX(-50%) scale(0);
+        }
+      }
+
+      @keyframes flower-fall-down-pink {
+        0% {
+          transform: rotate(-55deg);
+        }
+        50% {
+          transform: rotateX(-100deg);
+        }
+        100% {
+          transform: translate(10px, 140px);
+        }
+      }
+
+      @keyframes flower-fall-down-yellow {
+        0% {
+          transform: rotate(-55deg);
+        }
+        50% {
+          bottom: 15px;
+          transform: rotateX(-100deg);
+        }
+        100% {
+          transform: translate(10px, 350px) rotate(150deg);
+        }
+      }
+
+      @keyframes flower-fall-down-purple {
+        0% {
+          transform: rotate(-50deg);
+        }
+        25% {
+          bottom: 5px;
+          transform: rotateX(-100deg);
+          perspective: 0px;
+        }
+        50% {
+          perspective: 0px;
+          transform: translate(-150px, 10px) rotate(90deg);
+        }
+        75% {
+          perspective: 0px;
+          transform: translate(-170px, -10px);
+        }
+        100% {
+          transform-origin: center;
+          transform: translate(-170px, -10px) rotateY(-80deg) rotateX(35deg);
+        }
+      }
+
+      @keyframes flower-falling {
+        0%,
+        100% {
+          transform-origin: center;
+          transform: translate(-170px, -10px) rotateY(-80deg) rotateX(35deg);
+        }
+        25% {
+          transform-origin: center;
+          transform: translate(-172px, -10px) rotateY(-84deg) rotateX(35deg);
+        }
+        50% {
+          transform-origin: center;
+          transform: translate(-160px, -21px) rotateY(-80deg) rotateX(35deg);
+        }
+        75% {
+          transform-origin: center;
+          transform: translate(-180px, 5px) rotateY(-80deg) rotateX(35deg);
+        }
+      }
+
+      /* Song Section */
+      .song-section {
+        width: 90%;
+        max-width: 600px;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 30px;
+        border-radius: 20px;
+        border: 1px solid rgba(183, 110, 121, 0.3);
+        box-shadow: 0 20px 40px rgba(183, 110, 121, 0.15);
+        position: relative;
+        z-index: 10;
+        margin: 30px auto;
+        backdrop-filter: blur(10px);
+        animation: slideUp 1.5s ease 0.5s both;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .song-header {
+        text-align: center;
+        margin-bottom: 25px;
+      }
+
+      .song-title {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 300;
+        letter-spacing: 2px;
+        margin-bottom: 5px;
+        color: #b76e79;
+        text-transform: uppercase;
+      }
+
+      .song-artist {
+        font-size: 1.2rem;
+        opacity: 0.8;
+        letter-spacing: 1px;
+        color: #b76e79;
+        font-style: italic;
+      }
+
+      .dedication-message {
+        text-align: center;
+        margin-top: 20px;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 10px;
+        font-size: 1.1rem;
+        color: #b76e79;
+        border-left: 4px solid #d4af37;
+      }
+
+      footer {
+        text-align: center;
+        padding: 30px 0 20px;
+        font-size: 1rem;
+        opacity: 0.8;
+        letter-spacing: 1px;
+        color: #b76e79;
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        animation: fadeIn 2s ease 1s both;
+      }
+
+      .heart {
+        color: #d4af37;
+        display: inline-block;
+        animation: heartbeat 1.2s infinite;
+        font-size: 1.2rem;
+      }
+
+      @keyframes heartbeat {
+        0% {
+          transform: scale(1);
+        }
+        20% {
+          transform: scale(1.2);
+        }
+        40% {
+          transform: scale(1);
+        }
+        60% {
+          transform: scale(1.2);
+        }
+        80% {
+          transform: scale(1);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .spotify-embed {
+        border-radius: 12px;
+        width: 100%;
+        height: 352px;
+        border: none;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Responsive design */
+      @media (max-width: 768px) {
+        .flower-container {
+          height: 350px;
+        }
+
+        .flower {
+          transform: scale(0.7);
+        }
+
+        #thankyou {
+          margin-bottom: 20px;
+          font-size: 1.5rem;
+        }
+
+        .song-section {
+          padding: 20px;
+          margin: 20px auto;
+        }
+
+        .song-title {
+          font-size: 1.8rem;
+        }
+
+        .song-artist {
+          font-size: 1rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .flower-container {
+          height: 300px;
+        }
+
+        .flower {
+          transform: scale(0.6);
+        }
+
+        #thankyou {
+          font-size: 1.2rem;
+          padding: 0 10px;
+        }
+
+        .song-section {
+          padding: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Floating hearts background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div id="thankyou">
+      <b>Thank you for being my date</b>
+    </div>
+
+    <!-- Fixed Flower Container -->
+    <div class="flower-container">
+      <div class="flower">
+        <!-- Glass Base -->
+        <div class="flower__glass"></div>
+
+        <!-- Flower Stems Container -->
+        <div class="flower-stems">
+          <!-- First Flower (Center) -->
+          <div class="f-wrapper f-wrapper--1">
+            <div class="flower__line"></div>
+            <div class="f">
+              <div class="flower__leaf flower__leaf--1"></div>
+              <div class="flower__leaf flower__leaf--2"></div>
+              <div class="flower__leaf flower__leaf--3"></div>
+              <div class="flower__leaf flower__leaf--4"></div>
+              <div class="flower__leaf flower__leaf--5"></div>
+              <div class="flower__leaf flower__leaf--6"></div>
+              <div class="flower__leaf flower__leaf--7"></div>
+              <div class="flower__leaf flower__leaf--8"></div>
+            </div>
+          </div>
+
+          <!-- Second Flower (Right) -->
+          <div class="f-wrapper f-wrapper--2">
+            <div class="flower__line"></div>
+            <div class="f">
+              <div class="flower__leaf flower__leaf--1"></div>
+              <div class="flower__leaf flower__leaf--2"></div>
+              <div class="flower__leaf flower__leaf--3"></div>
+              <div class="flower__leaf flower__leaf--4"></div>
+              <div class="flower__leaf flower__leaf--5"></div>
+              <div class="flower__leaf flower__leaf--6"></div>
+              <div class="flower__leaf flower__leaf--7"></div>
+              <div class="flower__leaf flower__leaf--8"></div>
+            </div>
+          </div>
+
+          <!-- Third Flower (Left) -->
+          <div class="f-wrapper f-wrapper--3">
+            <div class="flower__line"></div>
+            <div class="f">
+              <div class="flower__leaf flower__leaf--1"></div>
+              <div class="flower__leaf flower__leaf--2"></div>
+              <div class="flower__leaf flower__leaf--3"></div>
+              <div class="flower__leaf flower__leaf--4"></div>
+              <div class="flower__leaf flower__leaf--5"></div>
+              <div class="flower__leaf flower__leaf--6"></div>
+              <div class="flower__leaf flower__leaf--7"></div>
+              <div class="flower__leaf flower__leaf--8"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="song-section" id="song">
+      <div class="song-header">
+        <h2 class="song-title">You!</h2>
+        <div class="song-artist">Dedicated to Gera</div>
+      </div>
+
+      <!-- Spotify Embed -->
+      <iframe
+        data-testid="embed-iframe"
+        style="border-radius: 12px"
+        src="https://open.spotify.com/embed/track/2VMhO32IsyhshnUoKhjCBE?utm_source=generator"
+        width="100%"
+        height="352"
+        frameborder="0"
+        allowfullscreen=""
+        allow="
+          autoplay;
+          clipboard-write;
+          encrypted-media;
+          fullscreen;
+          picture-in-picture;
+        "
+        loading="lazy"
+      ></iframe>
+    </section>
+
+    <footer>
+      <p>Created with <span class="heart">❤</span> for Gera</p>
+    </footer>
+
+    <script>
+      // Create floating hearts background
+      function createFloatingHearts() {
+        const heartsBg = document.getElementById("heartsBg");
+        const numberOfHearts = 30;
+
+        for (let i = 0; i < numberOfHearts; i++) {
+          const heart = document.createElement("div");
+          heart.className = "heart-float";
+          heart.innerHTML = "❤️";
+          heart.style.left = Math.random() * 100 + "%";
+          heart.style.top = Math.random() * 100 + "%";
+          heart.style.animationDelay = Math.random() * 5 + "s";
+          heart.style.fontSize = Math.random() * 30 + 10 + "px";
+          heart.style.opacity = Math.random() * 0.3 + 0.1;
+          heartsBg.appendChild(heart);
+        }
+      }
+
+      // Add click animation to the flower
+      function setupFlowerInteraction() {
+        const flower = document.querySelector(".flower");
+        flower.addEventListener("click", function () {
+          this.style.transform = "scale(0.85)";
+          setTimeout(() => {
+            this.style.transform = "scale(0.9)";
+          }, 200);
+        });
+      }
+
+      // Add romantic message with typing effect
+      function addTypingEffect() {
+        const dedication = document.querySelector(
+          ".dedication-message p:first-child",
+        );
+        const originalText = dedication.textContent;
+        dedication.textContent = "";
+
+        let i = 0;
+        const typing = setInterval(() => {
+          if (i < originalText.length) {
+            dedication.textContent += originalText.charAt(i);
+            i++;
+          } else {
+            clearInterval(typing);
+          }
+        }, 100);
+      }
+
+      // Initialize everything when page loads
+      window.addEventListener("load", function () {
+        createFloatingHearts();
+        setupFlowerInteraction();
+        addTypingEffect();
+
+        // Add romantic alert after 2 seconds
+        setTimeout(() => {
+          alert("💕 You make every moment special, Gera! 💕");
+        }, 2000);
+      });
+
+      // Add sparkle effect on mouse move
+      document.addEventListener("mousemove", function (e) {
+        if (Math.random() > 0.95) {
+          const sparkle = document.createElement("div");
+          sparkle.innerHTML = "✨";
+          sparkle.style.position = "fixed";
+          sparkle.style.left = e.pageX + "px";
+          sparkle.style.top = e.pageY + "px";
+          sparkle.style.pointerEvents = "none";
+          sparkle.style.zIndex = "9999";
+          sparkle.style.animation = "float 1s ease-out forwards";
+          sparkle.style.fontSize = "20px";
+          document.body.appendChild(sparkle);
+
+          setTimeout(() => {
+            sparkle.remove();
+          }, 1000);
+        }
+      });
+    </script>
+  </body>
+</html>
